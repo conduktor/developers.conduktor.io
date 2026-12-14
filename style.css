@@ -1,0 +1,391 @@
+/* Use the same web fonts as the Conduktor site. */
+@font-face {
+  font-family: Roobert;
+  src: url("https://www.conduktor.io/assets/fonts/Roobert-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Roobert;
+  src: url("https://www.conduktor.io/assets/fonts/Roobert-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Roobert;
+  src: url("https://www.conduktor.io/assets/fonts/Roobert-SemiBold.woff2") format("woff2");
+  font-weight: 600 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("https://www.conduktor.io/assets/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --ink: #072024;
+  --lime: #bcfe68;
+  --line: #dfe7e5;
+  --mono: "JetBrains Mono", monospace;
+  --bar: 72px;
+  --gutter: clamp(26px, 3vw, 56px);
+}
+body { margin: 0; font: 16px/1.55 Roobert, system-ui, sans-serif; color: var(--ink); }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid #31867c; outline-offset: 3px; }
+.skip { position: fixed; top: -5rem; background: var(--lime); color: var(--ink); padding: 10px; z-index: 11; }
+.skip:focus { top: 0; }
+#reference:focus { outline: 0; }
+#status, noscript { display: block; margin: 3rem auto; text-align: center; }
+#status a { color: #14695e; }
+@media (scripting: none) { #status { display: none; } }
+
+:is(.topbar, .hero, .example) :is(a, button, select) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 14px/1.25 Roobert, system-ui, sans-serif;
+  color: inherit;
+  background: none;
+  border: 0;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .15s, background-color .15s, border-color .15s;
+}
+:is(.topbar, .hero, .example) :focus-visible { outline-color: var(--lime); }
+:is(.topbar, .hero, .example) svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--bar);
+  padding: 0 28px;
+  background: var(--ink);
+  color: white;
+}
+.topbar .brand { gap: 18px; justify-self: start; }
+.brand span { padding-left: 18px; border-left: 1px solid #496064; font-size: 16px; letter-spacing: -.025em; }
+.controls, .switch, .links { display: flex; align-items: center; }
+.controls { position: relative; gap: 12px; }
+.switch, .release {
+  display: flex;
+  align-items: center;
+  position: relative;
+  height: 40px;
+  box-sizing: border-box;
+  background: #133237;
+  border: 1px solid #385256;
+  border-radius: 9px;
+  padding: 3px;
+  gap: 2px;
+}
+.switch button { color: #c9d7d8; padding: 0 14px; border-radius: 6px; height: 100%; }
+.switch button:hover, .release:hover { color: white; background: #28464a; }
+.switch button[aria-pressed="true"] { background: var(--lime); color: var(--ink); font-weight: 600; }
+.release { padding: 0; }
+.release select {
+  height: 100%;
+  min-width: 106px;
+  padding: 0 34px 0 14px;
+  appearance: none;
+  font: 13px var(--mono);
+  border-radius: inherit;
+}
+.release option { color: var(--ink); background: white; }
+.release svg { position: absolute; right: 11px; pointer-events: none; width: 16px; color: #c1cecf; }
+#gateway-api button { font: 13px var(--mono); padding: 0 10px; }
+@media (min-width: 961px) {
+  #gateway-api { position: absolute; left: calc(100% + 12px); }
+}
+.links { justify-self: end; gap: 24px; }
+.links a { gap: 4px; color: #e0e8e8; }
+.links a:hover, .actions button:hover, .example button:hover { color: var(--lime); }
+.links svg { width: 15px; height: 15px; }
+.links a:last-child svg { width: 21px; height: 21px; fill: currentColor; stroke: none; }
+
+/* Keep ReDoc's search and navigation, with the product logo in the header only. */
+#redoc .menu-content {
+  top: var(--bar) !important;
+  height: calc(100dvh - var(--bar)) !important;
+  border-right: 1px solid var(--line);
+  box-sizing: border-box;
+}
+.menu-content > div:has(> a > img) { display: none; }
+#redoc [role="search"] { position: relative; margin: 24px 18px 10px; padding: 0; }
+#redoc .search-input {
+  margin: 0;
+  font: 15px Roobert, system-ui, sans-serif;
+  color: var(--ink);
+  background: white;
+  width: 100%;
+  height: 42px;
+  padding: 0 36px;
+  border-radius: 8px;
+  border: 1px solid #d2dedc;
+  box-sizing: border-box;
+}
+#redoc .search-input:focus { border-color: #418477; box-shadow: 0 0 0 3px #19887613; }
+#redoc .search-icon { left: 13px; top: 14px; width: 14px; height: 14px; fill: #577272; }
+#redoc [role="search"] > i { right: 10px; top: 5px; }
+[role="search"]:has(:placeholder-shown)::after {
+  content: "/";
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  padding: 1px 6px;
+  color: #607475;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: 12px/18px var(--mono);
+  pointer-events: none;
+}
+#redoc .menu-content .ps > [role="menu"] { margin: 0; padding: 0 14px 24px; }
+#redoc [role="menuitem"] > label {
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -.01em;
+  opacity: 1;
+}
+#redoc [data-item-id^="group/"] > label {
+  color: #506b6b;
+  font: 12px/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .065em;
+  padding: 21px 12px 9px;
+  background: none;
+}
+#redoc [role="menuitem"] > label > span[title] { width: auto; flex: 1; }
+#redoc [role="menuitem"] > label > svg { height: 15px; width: 15px; }
+#redoc [role="menuitem"] > label.active,
+#redoc .menu-content:not(:has(label.active)) [data-item-id="tag/Introduction"] > label {
+  background: #e3f5d5;
+  color: #123a30;
+  font-weight: 600;
+}
+#redoc [data-item-id*="/operation/"] > label { font-size: 13px; padding: 8px 5px 8px 14px; }
+#redoc [role="menuitem"]:not([data-item-id^="group/"]) > label:hover { background: #e8eeed; color: var(--ink); }
+
+/* ReDoc reserves an empty, dark column for code even on prose-only sections.
+   Keep its split layout for operations and let the guides use the whole page. */
+.redoc-wrap > .api-content + div { display: none; }
+#redoc .api-content { min-width: 0; }
+#redoc .api-content > div:not([data-section-id*="/operation/"]) {
+  padding: 28px var(--gutter);
+  box-sizing: border-box;
+}
+#redoc .api-content > div:not([data-section-id*="/operation/"]) > div,
+#redoc .api-content > div:not([data-section-id*="/operation/"]) > div > div {
+  width: 100%;
+  padding: 0;
+}
+#redoc .api-content > div:has(.api-info) { padding-bottom: 6px; }
+#redoc .api-info { margin: 0; }
+#redoc .api-content h2 {
+  color: var(--ink);
+  font-size: clamp(26px, 2vw, 32px);
+  letter-spacing: -.035em;
+  margin: 0 0 16px;
+}
+#redoc .api-content h3 { letter-spacing: -.02em; color: var(--ink); }
+#redoc .redoc-markdown { max-width: 82ch; }
+#redoc .redoc-markdown a { text-decoration: underline; text-underline-offset: 3px; }
+#redoc .redoc-markdown p { margin-block: 0 12px; }
+#redoc .redoc-markdown > :last-child { margin-bottom: 0; }
+#redoc .redoc-markdown ul { padding-left: 22px; }
+#redoc .redoc-markdown li::marker { color: #427b6c; }
+#redoc .redoc-markdown li p { margin-bottom: 7px; }
+#redoc .redoc-markdown pre { background: var(--ink); border-radius: 10px; line-height: 1.65; }
+#redoc [data-section-id^="operation/"] > div + div {
+  background: var(--ink);
+  border-radius: 12px;
+  padding: 22px;
+  margin-right: var(--gutter);
+  align-self: flex-start;
+}
+#redoc [data-section-id^="operation/"] > div:first-child { padding-inline: var(--gutter); min-width: 0; }
+#redoc [data-section-id^="operation/"] h3 { color: inherit; }
+
+.hero {
+  color: white;
+  background: var(--ink);
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  padding: clamp(28px, 2.6vw, 44px);
+}
+.hero::before, .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; }
+.hero::before {
+  background: radial-gradient(#a7ddd838 1px, transparent 1px) center / 16px 16px;
+  mask-image: linear-gradient(100deg, transparent 25%, #000 74%);
+}
+.hero::after {
+  left: auto;
+  width: 46%;
+  max-width: 620px;
+  background: url("./img/sidekick-developer.webp") center 60% / cover;
+  mask-image: linear-gradient(to right, transparent, black 48%);
+}
+.hero.gateway::after { background-image: url("./img/sidekick-platform.webp"); background-position: center 46%; }
+#redoc .hero h1 {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font: 500 clamp(38px, 3.4vw, 54px)/1.1 Roobert, system-ui, sans-serif;
+  color: white;
+  letter-spacing: -.045em;
+  margin: 0;
+}
+.hero h1 small {
+  font: 14px/1.35 var(--mono);
+  color: var(--lime);
+  background: #bcfe6812;
+  border: 1px solid #bcfe6852;
+  padding: 3px 8px;
+  border-radius: 6px;
+  letter-spacing: 0;
+}
+.hero small:empty { display: none; }
+#redoc .hero p { color: #d6e2e2; margin: 12px 0 24px; max-width: 58%; font-size: 17px; line-height: 1.5; }
+.actions { display: flex; align-items: center; gap: 22px; }
+#redoc .actions a {
+  background: var(--lime);
+  color: var(--ink);
+  border-radius: 7px;
+  padding: 12px 17px;
+  font-weight: 600;
+}
+#redoc .actions a:hover { background: #d1ff97; }
+.actions button, .example button { padding: 8px 0; }
+
+/* Render the selected YAML's request beside the introduction. */
+#redoc [id="tag/Introduction"]:has(.example) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: var(--gutter);
+}
+.example {
+  grid-area: 1 / 2 / 3;
+  min-width: 0;
+  align-self: start;
+  background: #0d2c30;
+  color: #f1faf8;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.example header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid #ffffff24;
+  background: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 20px;
+}
+.example header > svg { color: var(--lime); }
+.example button { margin-left: auto; font-size: 13px; color: #c7d8d9; gap: 5px; }
+.example button svg { width: 16px; height: 16px; }
+#redoc .example pre { margin: 0; padding: 18px 20px; overflow: auto; background: transparent; color: white; }
+#redoc .example code { font: clamp(12px, .95vw, 13px)/1.8 var(--mono); background: none; color: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.example .string { color: #c0eea4; }
+.example .variable { color: #ffcf85; }
+.example .function { color: #91d9e6; }
+
+@media (max-width: 1120px) {
+  .brand span { display: none; }
+  .topbar { padding: 0 18px; }
+  .links { gap: 13px; }
+  #redoc [id="tag/Introduction"]:has(.example) { display: block; }
+  .example { margin-top: 20px; }
+  #redoc [data-section-id^="operation/"] > div + div { margin: 22px var(--gutter) 0; width: auto; }
+}
+@media (max-width: 960px) {
+  .links a:nth-child(2) { display: none; }
+  .brand img { width: 110px; }
+  .switch button { padding: 0 10px; }
+  .controls { gap: 7px; }
+  .hero::after {
+    mask-image: linear-gradient(to right, transparent, black 52%), linear-gradient(black 55%, transparent 85%);
+    mask-composite: intersect;
+  }
+}
+@media (max-width: 800px) {
+  :root { --bar: 108px; --gutter: 20px; }
+  .topbar { grid-template: 48px 48px / 1fr auto; padding: 4px var(--gutter) 8px; }
+  .brand span, .links a:nth-child(2) { display: inline-flex; }
+  .controls { grid-row: 2; grid-column: 1 / -1; }
+  #redoc .menu-content + div {
+    top: 8px;
+    right: var(--gutter);
+    height: 40px;
+    width: 40px;
+    padding: 0;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    background: #19393d;
+    color: var(--lime);
+    box-shadow: none;
+    z-index: 11;
+  }
+  .menu-content + div > div { display: none; }
+  .menu-content + div::after {
+    content: "";
+    width: 18px;
+    height: 2px;
+    background: currentColor;
+    box-shadow: 0 -6px, 0 6px;
+  }
+  .links { margin-right: 54px; }
+  #redoc .api-content > div:not([data-section-id*="/operation/"]) { padding-block: 22px; }
+  #redoc .api-content > div:has(.api-info) { padding-bottom: 4px; }
+  .hero { padding: 26px; }
+}
+@media (max-width: 620px) {
+  :root { --gutter: 16px; }
+  .brand span, .controls:has(#gateway-api:not([hidden])) .switch svg { display: none; }
+  .controls { justify-content: space-between; }
+  .controls .switch:first-child { flex: 1; }
+  .switch button { justify-content: center; flex: 1; padding: 0 7px; }
+  .release select { min-width: 0; padding-left: 9px; padding-right: 25px; }
+  .release svg { right: 6px; }
+  #gateway-api button { padding: 0 6px; }
+  .hero { padding: 24px 20px; border-radius: 12px; }
+  .hero::after { width: 48%; height: 116px; }
+  #redoc .hero h1 { font-size: 32px; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .hero h1 small { font-size: 12px; padding: 2px 6px; }
+  #redoc .hero p { max-width: none; margin: 18px 0; font-size: 16px; }
+  .actions { gap: 14px; flex-wrap: wrap; }
+  #redoc .actions a { padding: 11px 12px; }
+  .actions button, #redoc .actions a { font-size: 13px; gap: 5px; }
+  #redoc .example pre { padding: 14px; }
+}
+@media (max-width: 390px) {
+  .links a:nth-child(2) { display: none; }
+  .controls .switch svg { display: none; }
+  .controls { gap: 4px; }
+  .switch button { padding: 0 4px; font-size: 13px; }
+  .release select, #gateway-api button { font-size: 12px; }
+  .hero { padding: 20px 16px; }
+  #redoc .hero h1 { font-size: min(32px, 8.5vw); }
+}
